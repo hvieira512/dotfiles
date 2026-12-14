@@ -47,13 +47,6 @@ zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|
 zstyle ':fzf-tab:complete:git-(add|diff|restore|checkout|switch):*' \
   fzf-preview 'git diff --color=always -- $realpath'
 
-# --- version and env managers ----------------------------------------------
-# mise only acts in projects with .mise.toml/.tool-versions; brew runtimes otherwise.
-eval "$(mise activate zsh)"
-
-# direnv after mise so its hook runs last.
-eval "$(direnv hook zsh)"
-
 # --- ZLE plugins ------------------------------------------------------------
 # Prefix search on Up/Down. Bound in 40-keybindings.zsh.
 source "$_zsh_share/zsh-history-substring-search/zsh-history-substring-search.zsh"

@@ -41,10 +41,7 @@ alias lg='lazygit'
 # --- dotfiles and brew ------------------------------------------------------
 # $ZDOTDIR is a stow symlink into the repo; :A resolves it, :h:h:h is the root.
 export DOTFILES="${${ZDOTDIR:A}:h:h:h}"
-alias dot='cd $DOTFILES'
-alias zc='$EDITOR $ZDOTDIR'
 alias reload='exec zsh'
-alias brewup='brew update && brew upgrade && brew cleanup'
 # Installed here but not in the Brewfile. Lists only, removes nothing.
 alias brewdrift='brew bundle cleanup --file="$DOTFILES/Brewfile"'
 
@@ -54,12 +51,8 @@ alias claude='claude --chrome'
 
 # --- misc -------------------------------------------------------------------
 alias path='print -l $path'
-alias ports='lsof -iTCP -sTCP:LISTEN -P -n'
 alias ip='curl -s https://ifconfig.me && echo'
 alias df='df -h'
-alias du='dust'
-alias top='btop'
-alias help='tldr'
 
 # --- global aliases ---------------------------------------------------------
 # Expand anywhere on the line: `cat foo.json J .name`.
@@ -77,44 +70,9 @@ alias -g C='| pbcopy'
 # mkdir and cd in one step.
 mkcd() { mkdir -p -- "$1" && cd -- "$1" }
 
-# Fuzzy-pick a git branch and switch to it.
-gsf() {
-  local branch
-  branch=$(git branch --all --format='%(refname:short)' |
-    sed 's|^origin/||' | sort -u |
-    fzf --preview 'git log --oneline --graph --decorate --color=always {} | head -50') || return
-  git switch "$branch"
-}
 
-# Fuzzy-pick a file from the current tree and open it in nvim.
-vf() {
-  local file
-  file=$(fzf --preview 'bat --color=always --style=numbers --line-range=:300 {}') || return
-  "$EDITOR" "$file"
-}
 
-# Extract any archive without remembering which flags each one wants.
-extract() {
-  [[ -f "$1" ]] || { print -u2 "extract: no such file: $1"; return 1 }
-  case "$1" in
-    *.tar.bz2|*.tbz2) tar xjf "$1" ;;
-    *.tar.gz|*.tgz)   tar xzf "$1" ;;
-    *.tar.xz)         tar xJf "$1" ;;
-    *.tar)            tar xf  "$1" ;;
-    *.bz2)            bunzip2 "$1" ;;
-    *.gz)             gunzip  "$1" ;;
-    *.zip)            unzip   "$1" ;;
-    *.7z)             7z x    "$1" ;;
-    *)                print -u2 "extract: don't know how to handle $1"; return 1 ;;
-  esac
-}
 
-# cd into the directory spf was quit in (cd_on_quit in its config)
-spf() {
-  command spf "$@"
-  local last="$XDG_STATE_HOME/superfile/lastdir"
-  [[ -f "$last" ]] && { source "$last"; rm -f -- "$last" }
-}
 
 # mqsub <topic> [jq-filter]: subscribe and pretty-print the JSON payloads.
 # MQ_HOST and MQ_USER come from .zshrc.local (git-ignored), MQ_PORT defaults to

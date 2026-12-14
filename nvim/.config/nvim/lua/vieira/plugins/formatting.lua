@@ -1,7 +1,5 @@
 local formatters_by_ft = {
     lua = { "stylua" },
-    -- conform runs these in order
-    python = { "isort", "black" },
     -- No php: hitcare is legacy tab-indented PHP+HTML deployed by FTP; a
     -- whole-file reformat turns small changes into huge uploads.
 }

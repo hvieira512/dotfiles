@@ -1,19 +1,11 @@
 local lint = require("lint")
 
 lint.linters_by_ft = {
-    python = { "pylint" },
     php = { "phpcs" },
 }
 for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
     lint.linters_by_ft[ft] = { "eslint_d" }
 end
-
--- coisascomgosto has no pylint config; silence the stock noise.
-local pylint = lint.linters.pylint
-pylint.args = vim.list_extend(vim.deepcopy(pylint.args), {
-    "--disable=missing-module-docstring,missing-function-docstring," ..
-    "missing-class-docstring,invalid-name",
-})
 
 -- No --standard: hitcare ships its own phpcs.xml.dist (tabs).
 -- 512M because phpcs OOMs on includes/resources.php (19k lines).

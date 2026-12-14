@@ -24,9 +24,9 @@ theme cache and installs the herdr plugin. Safe to re-run.
 | `ideavim`                  | nvim keymaps and options for DataGrip                   |
 | `ghostty`                  | font, theme, translucency                               |
 | `git`                      | delta with the vendored themes, rose-pine syntax        |
-| `lazygit`, `lazydocker`    | matching borders and selection                          |
+| `lazygit`                  | rose-pine borders and selection, delta diffs            |
 | `starship`                 | two-column layout, rose-pine palette, semantic git      |
-| `bat`, `btop`, `superfile` | themes                                                  |
+| `bat`                      | rose-pine theme                                         |
 | `fastfetch`                | animated shiny Charizard on every new shell            |
 | `claude`                   | notification hook and statusline script                 |
 | `karabiner`                | caps lock and `§` remaps for the PT keyboard, opt-in   |
