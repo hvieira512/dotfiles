@@ -5,11 +5,13 @@ macOS, managed with GNU Stow, Rosé Pine Moon everywhere.
 ## New machine
 
 ```sh
-git clone git@github.com:hvieira512/dotfiles.git ~/dotfiles
+git clone https://github.com/hvieira512/dotfiles.git ~/dotfiles
 cd ~/dotfiles && ./bootstrap.sh
 ```
 
-Installs Homebrew and the Brewfile, stows every package into `~`, builds the bat
+Installs Homebrew and the Brewfile (`KARABINER=1 ./bootstrap.sh` adds
+Karabiner), moves the git identity from `~/.gitconfig` into the untracked
+`config.user`, stows every package into `~`, builds the bat
 theme cache and installs the herdr plugin. Safe to re-run.
 
 ## Packages
@@ -27,19 +29,21 @@ theme cache and installs the herdr plugin. Safe to re-run.
 | `bat`, `btop`, `superfile` | themes                                                  |
 | `fastfetch`                | animated shiny Charizard on every new shell            |
 | `claude`                   | notification hook and statusline script                 |
-| `karabiner`                | caps lock and `§` remaps for the PT keyboard, iMac only |
+| `karabiner`                | caps lock and `§` remaps for the PT keyboard, opt-in   |
 
 ## Two identities
 
-Personal is the global default, so a stray clone outside `~/dev` is never
-stamped with the work address. `~/dev` gets the work identity through an
-`includeIf`, with `~/dev/personal/` as the exception inside it. The work
-address lives in `git/.config/git/config.work`, untracked because this repo is
-public — copy `config.work.example` and fill it in.
+No identity is tracked, since this repo is public. The personal one lives in
+`git/.config/git/config.user` (copy `config.user.example`, or let
+`bootstrap.sh` create it from an existing `~/.gitconfig`) and is the global
+default, so a stray clone outside `~/dev` is never stamped with the work
+address. `~/dev` gets the work identity from `config.work` through an
+`includeIf`, with `~/dev/personal/` falling back to `config.user`. Both files
+are optional; git skips a missing include.
 
 ## Two machines
 
 The Brewfile holds only what both machines use. Personal laptop apps stay out
 of it; `brewdrift` lists what is installed here but not in the Brewfile.
-Karabiner is behind a hostname conditional because the MacBook has a US
-keyboard and swaps caps lock in System Settings.
+Karabiner is opt-in (`KARABINER=1`) because only the iMac has the PT keyboard;
+the MacBook has a US one and swaps caps lock in System Settings.

@@ -4,10 +4,22 @@ set -eu
 cd "$(dirname "$0")"
 
 command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/opt/homebrew/bin/brew shellenv)"
+[ -x /opt/homebrew/bin/brew ] && brew=/opt/homebrew/bin/brew || brew=/usr/local/bin/brew
+eval "$($brew shellenv)"
 brew bundle --file=Brewfile
 
-# ~/.gitconfig overrides ~/.config/git/config
+# ~/.gitconfig overrides ~/.config/git/config, so its identity moves to the
+# untracked config.user first.
+user=git/.config/git/config.user
+if [ ! -f $user ]; then
+  name=$(git config --global user.name || :)
+  email=$(git config --global user.email || :)
+  if [ -n "$name" ] && [ -n "$email" ]; then
+    printf '[user]\n\tname = %s\n\temail = %s\n' "$name" "$email" > $user
+  else
+    echo "No git identity found: copy $user.example to $user and fill it in." >&2
+  fi
+fi
 [ -f ~/.gitconfig ] && mv ~/.gitconfig ~/.gitconfig.bak
 
 git config core.hooksPath .githooks

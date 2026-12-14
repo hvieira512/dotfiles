@@ -1,0 +1,5 @@
+# Modelo do config.user, que não é versionado por o repo ser público.
+# Copiar para config.user e preencher com a identidade pessoal.
+[user]
+	name = Nome Apelido
+	email = nome@exemplo.com

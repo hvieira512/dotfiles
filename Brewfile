@@ -106,8 +106,8 @@ cask "font-sf-mono-nerd-font-ligaturized"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Keyboard customiser (caps lock <-> left control, etc.)
-# Only on the iMac: its PT keyboard has the § key these remaps exist for.
-cask "karabiner-elements" unless `hostname -s`.strip == "MacBook-Pro-de-Hugo"
+# Opt-in (KARABINER=1): the remaps are for a PT keyboard with the § key.
+cask "karabiner-elements" if ENV["KARABINER"]
 # Control your tools with a few keystrokes
 cask "raycast"
 # Screenshot measurement and annotation tool

@@ -28,3 +28,4 @@ btop/.config/btop/btop.conf
 # Identidade de trabalho. O repo é público, por isso o email da empresa fica
 # fora; ver git/.config/git/config.work.example.
 git/.config/git/config.work
+git/.config/git/config.user

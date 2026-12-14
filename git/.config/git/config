@@ -1,6 +1,7 @@
-[user]
-	name = Hugo Vieira
-	email = hugo.vieira2002@hotmail.com
+# Identidade em config.user, não versionado; o bootstrap cria-o a partir do
+# ~/.gitconfig antigo, ou ver config.user.example.
+[include]
+	path = ~/.config/git/config.user
 
 [core]
 	editor = nvim
@@ -23,9 +24,9 @@
 	defaultBranch = main
 
 # Pessoal por omissão; ~/dev/ usa o email de trabalho, ~/dev/personal/ volta ao
-# pessoal (o último lido ganha). config.work não é versionado; ver .example.
+# pessoal (o último lido ganha). Includes em falta são ignorados pelo git.
 [includeIf "gitdir:~/dev/"]
 	path = ~/.config/git/config.work
 
 [includeIf "gitdir:~/dev/personal/"]
-	path = ~/.config/git/config.personal
+	path = ~/.config/git/config.user
